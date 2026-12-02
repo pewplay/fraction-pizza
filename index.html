@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fraction Pizza</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #6a2a1a; --accent: #f2b632; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Fraction Pizza game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Serve: tap slices to select the fraction asked for, then press Serve. Read: choose the fraction of pizza that is left. Compare: tap the plate with more pizza, or Same amount. Ten questions per round.", "controls": [{"input": "Tap a slice", "action": "Pick it up or put it back"}, {"input": "Serve button / Enter", "action": "Check your order"}, {"input": "Tap an answer", "action": "Choose a fraction or plate"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["The bottom number says how many equal slices the pizza is cut into.", "The top number says how many of those slices you need.", "If the pizza has twice as many slices, take twice as many.", "To compare, imagine both pizzas cut into the same number of slices."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

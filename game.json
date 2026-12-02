@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Fraction Pizza",
+  "description": "Learn fractions by serving pizza: pick the right slices, read how much is left and compare plates. Free educational maths game in your browser.",
+  "about": "Fraction Pizza turns fractions into something you can almost taste. Every question is served on a wooden board on a checked tablecloth, with a hot pizza covered in mozzarella, pepperoni, mushrooms, olives and basil, cut into equal slices.\n\nThere are three kinds of order. Serve asks you to put a fraction of the pizza on the plate, like three quarters, by tapping the slices to pick them up. Read shows a pizza with some slices already eaten and asks how much is left, with four fractions to choose from. Compare puts two pizzas side by side and asks which plate has more, or whether they hold the same amount.\n\nThe first level uses halves and quarters. The next adds thirds, sixths and eighths. In Equivalents the pizza may be cut into more slices than the fraction you need, so you discover that two quarters are the same as one half, and four sixths the same as two thirds. Each shift has ten orders and earns up to three stars.",
+  "howToPlay": "Serve: tap slices to select the fraction asked for, then press Serve. Read: choose the fraction of pizza that is left. Compare: tap the plate with more pizza, or Same amount. Ten questions per round.",
+  "controls": [
+    {
+      "input": "Tap a slice",
+      "action": "Pick it up or put it back"
+    },
+    {
+      "input": "Serve button / Enter",
+      "action": "Check your order"
+    },
+    {
+      "input": "Tap an answer",
+      "action": "Choose a fraction or plate"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "The bottom number says how many equal slices the pizza is cut into.",
+    "The top number says how many of those slices you need.",
+    "If the pizza has twice as many slices, take twice as many.",
+    "To compare, imagine both pizzas cut into the same number of slices."
+  ],
+  "faq": [
+    {
+      "question": "Is Fraction Pizza free to play?",
+      "answer": "Yes. Fraction Pizza is free and runs in your browser, with no download or account."
+    },
+    {
+      "question": "What age is it for?",
+      "answer": "It is designed for primary school children learning fractions, roughly ages six to eleven, and for anyone who wants a visual refresher."
+    },
+    {
+      "question": "Which fractions are included?",
+      "answer": "Halves and quarters first, then thirds, sixths and eighths, and finally equivalent fractions with up to twelve slices."
+    }
+  ],
+  "category": "Educational",
+  "tags": [
+    "fractions",
+    "math",
+    "pizza",
+    "kids",
+    "educational"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}

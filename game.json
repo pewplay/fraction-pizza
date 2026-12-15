@@ -2,19 +2,23 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Fraction Pizza",
   "description": "Learn fractions by serving pizza: pick the right slices, read how much is left and compare plates. Free educational maths game in your browser.",
-  "about": "Fraction Pizza turns fractions into something you can almost taste. Every question is served on a wooden board on a checked tablecloth, with a hot pizza covered in mozzarella, pepperoni, mushrooms, olives and basil, cut into equal slices.\n\nThere are three kinds of order. Serve asks you to put a fraction of the pizza on the plate, like three quarters, by tapping the slices to pick them up. Read shows a pizza with some slices already eaten and asks how much is left, with four fractions to choose from. Compare puts two pizzas side by side and asks which plate has more, or whether they hold the same amount.\n\nThe first level uses halves and quarters. The next adds thirds, sixths and eighths. In Equivalents the pizza may be cut into more slices than the fraction you need, so you discover that two quarters are the same as one half, and four sixths the same as two thirds. Each shift has ten orders and earns up to three stars.",
-  "howToPlay": "Serve: tap slices to select the fraction asked for, then press Serve. Read: choose the fraction of pizza that is left. Compare: tap the plate with more pizza, or Same amount. Ten questions per round.",
+  "about": "Fraction Pizza turns fractions into something you can almost taste. Every question is served on a wooden board on a checked tablecloth, with a hot pizza covered in mozzarella, pepperoni, mushrooms, olives and basil, cut into equal slices.\n\nThere are three kinds of order. Serve asks you to put a fraction of the pizza on the plate, like three quarters, by tapping the slices to pick them up. Read shows a pizza with some slices already eaten and asks how much is left, with four fractions to choose from. Compare puts two pizzas side by side and asks which plate has more, or whether they hold the same amount.\n\nThe first level uses halves and quarters. The next adds thirds, sixths and eighths. In Equivalents the pizza may be cut into more slices than the fraction you need, so you discover that two quarters are the same as one half, and four sixths the same as two thirds. Each shift has ten orders and earns up to three stars. Every answer comes with a short explanation in slices, a Hint button nudges without giving the answer away, and the whole game works with keyboard as well as touch.",
+  "howToPlay": "Serve: tap slices to select the fraction asked for, then press Serve. Read: choose the fraction of pizza that is left. Compare: tap the plate with more pizza, or Same amount. Every answer is explained, and a Hint button helps without giving it away. Ten questions per round.",
   "controls": [
     {
       "input": "Tap a slice",
       "action": "Pick it up or put it back"
     },
     {
+      "input": "Arrow keys + Space",
+      "action": "Move round the slices and pick one up"
+    },
+    {
       "input": "Serve button / Enter",
       "action": "Check your order"
     },
     {
-      "input": "Tap an answer",
+      "input": "Tap an answer or keys 1-4",
       "action": "Choose a fraction or plate"
     },
     {
@@ -53,11 +57,11 @@
   "author": "PewPlay",
   "playMode": "SinglePlayer",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false

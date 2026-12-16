@@ -7,7 +7,8 @@
  * 5/8/10 right, equivalent cuts in the last level. Everything (art,
  * sound) is generated in code.
  * Revision: common pp-start/pp-panel shell, light/dark tablecloth,
- * order card with real answer buttons, written explanation after
+ * zero-bar HUD (level panel, order/right scoreboard, red fullscreen),
+ * paper order ticket, written explanation after
  * every answer, Hint button, streak chip, keyboard play (arrows +
  * Space to pick slices, Enter to serve, 1-4 to answer), pause truly
  * frozen and automatic in background. Fixes: Compare could serve a
@@ -51,9 +52,9 @@
   var ctx = canvas.getContext('2d');
   var $ = function (id) { return document.getElementById(id); };
   var ui = {
-    hud: $('hud'), hudOrder: $('hud-order'), hudDots: $('hud-dots'),
+    hud: $('hud'), hudOrder: $('hud-order'), hudDots: $('hud-dots'), hudLevel: $('hud-level'),
     hudRight: $('hud-right'), hudStreak: $('hud-streak'),
-    corner: $('corner'), btnPause: $('btn-pause'), btnSound: $('btn-sound'),
+    corner: $('corner'), btnPause: $('btn-pause'), btnSound: $('btn-sound'), btnFs: $('btn-fullscreen'),
     card: $('card'), qTitle: $('q-title'), qBody: $('q-body'),
     qSub: $('q-sub'), qActions: $('q-actions'),
     sr: $('sr-status'), start: $('start'), record: $('record'),
@@ -316,7 +317,6 @@
     ui.start.classList.add('hidden');
     ui.overlay.classList.add('hidden');
     ui.hud.classList.remove('hidden');
-    ui.corner.classList.remove('hidden');
     ui.card.classList.remove('hidden');
     newQ();
   }
@@ -324,7 +324,6 @@
     screen = 'start';
     ui.overlay.classList.add('hidden');
     ui.hud.classList.add('hidden');
-    ui.corner.classList.add('hidden');
     ui.card.classList.add('hidden');
     ui.start.classList.remove('hidden');
     updateRecord();
@@ -345,15 +344,15 @@
   }
   function renderHud() {
     if (!G) return;
-    ui.hudOrder.textContent = 'Order ' + Math.min(G.qi + 1, QN) + '/' + QN;
+    ui.hudLevel.textContent = LEVELS[level].label;
+    ui.hudOrder.textContent = Math.min(G.qi + 1, QN) + '/' + QN;
     var dots = '';
     for (var i = 0; i < QN; i++) dots += '<i class="' + (i < G.qi ? 'done' : i === G.qi ? 'now' : '') + '"></i>';
     ui.hudDots.innerHTML = dots;
-    ui.hudRight.textContent = G.right + ' right';
-    if (G.streak >= 2) {
-      ui.hudStreak.textContent = 'Streak ×' + G.streak;
-      ui.hudStreak.classList.remove('hidden');
-    } else ui.hudStreak.classList.add('hidden');
+    ui.hudRight.textContent = G.right;
+    ui.hudStreak.textContent = G.streak >= 2
+      ? 'Streak ×' + G.streak + ' — keep serving!'
+      : 'Ten orders · up to ★★★';
   }
   function renderCard() {
     if (!G || !G.q) return;
@@ -430,6 +429,27 @@
       var ix = Math.floor(x / q), iy = Math.floor(y / q);
       if ((ix + iy) % 2 < 1) { ctx.fillStyle = dark ? 'rgba(150,35,30,.30)' : 'rgba(190,40,40,.42)'; ctx.fillRect(x, y, q, q); }
       if (ix % 2 < 1 && iy % 2 < 1) { ctx.fillStyle = dark ? 'rgba(110,20,20,.30)' : 'rgba(150,20,20,.30)'; ctx.fillRect(x, y, q, q); }
+    }
+    /* hanging-lamp glow over the table */
+    var lamp = ctx.createRadialGradient(W / 2, -H * 0.25, 10, W / 2, -H * 0.25, Math.max(W, H) * 0.95);
+    lamp.addColorStop(0, dark ? 'rgba(255,190,90,.30)' : 'rgba(255,225,160,.55)');
+    lamp.addColorStop(1, 'rgba(255,225,160,0)');
+    ctx.fillStyle = lamp; ctx.fillRect(0, 0, W, H);
+    /* flour dust and basil leaves scattered on the cloth (fixed spots) */
+    var pr = rng(42);
+    for (var fi = 0; fi < 46; fi++) {
+      ctx.fillStyle = dark ? 'rgba(255,240,210,.13)' : 'rgba(255,252,240,.5)';
+      ctx.beginPath();
+      ctx.arc(pr() * W, pr() * H, 1 + pr() * 2.6, 0, TAU); ctx.fill();
+    }
+    for (var bi = 0; bi < 7; bi++) {
+      var bx = pr() * W, by = H * 0.72 + pr() * H * 0.24;
+      ctx.save(); ctx.translate(bx, by); ctx.rotate(pr() * 7);
+      ctx.fillStyle = dark ? 'rgba(46,125,50,.55)' : 'rgba(46,125,50,.75)';
+      ctx.beginPath(); ctx.ellipse(0, 0, 11, 5, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(20,70,25,.6)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(10, 0); ctx.stroke();
+      ctx.restore();
     }
     var g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.78);
     g.addColorStop(0, 'rgba(0,0,0,0)');
@@ -578,11 +598,11 @@
     if (q.kind === 'compare') {
       var R, pos;
       if (land) {
-        R = Math.min(areaW * 0.20, H * 0.34, 210);
-        pos = [[areaW * 0.27, H * 0.54], [areaW * 0.73, H * 0.54]];
+        R = Math.min(areaW * 0.20, H * (H < 520 ? 0.30 : 0.34), 210);
+        pos = [[areaW * 0.27, H * (H < 520 ? 0.60 : 0.54)], [areaW * 0.73, H * (H < 520 ? 0.60 : 0.54)]];
       } else {
         R = Math.min(W * 0.205, H * 0.19, 180);
-        pos = [[W * 0.27, H * 0.33], [W * 0.73, H * 0.33]];
+        pos = [[W * 0.27, H * 0.36], [W * 0.73, H * 0.36]];
       }
       var cmp = q.num * q.d2 - q.n2 * q.den;
       pos.forEach(function (xy, i) {
@@ -602,11 +622,11 @@
     } else {
       var R1, cx, cy;
       if (land) {
-        R1 = Math.min(areaW * 0.36, H * 0.37, 270);
-        cx = areaW / 2; cy = H * 0.55;
+        R1 = Math.min(areaW * 0.36, H * (H < 520 ? 0.32 : 0.37), 270);
+        cx = areaW / 2; cy = H * (H < 520 ? 0.60 : 0.55);
       } else {
         R1 = Math.min(W * 0.38, H * 0.24, 220);
-        cx = W / 2; cy = 64 + R1 * 1.16;
+        cx = W / 2; cy = 158 + R1 * 1.16;
       }
       drawPizza(G.P[0], cx, cy, R1, q.kind === 'serve' ? G.cursor : -1);
       geo.hits.push({ x: cx, y: cy, r: R1 * 1.14, a: 'pizza', i: 0 });
@@ -701,6 +721,7 @@
   document.addEventListener('keydown', function (e) {
     var onButton = e.target && e.target.closest && e.target.closest('button');
     if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (e.code === 'Escape' && fsElement()) return;   // Esc leaves fullscreen, no pause
       if (screen === 'play') { pause(); e.preventDefault(); }
       else if (screen === 'pause') { resume(); e.preventDefault(); }
       return;
@@ -750,6 +771,33 @@
     else if (screen === 'over') toMenu();
   });
   ui.ovMenu.addEventListener('click', function () { Snd.init(); toMenu(); });
+
+  /* fullscreen: red button inside the game, also in the menu.
+     iPhone Safari has no element fullscreen: button hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { ui.btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) ui.btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  ui.btnFs.addEventListener('click', function () {
+    Snd.init(); Snd.click();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { ui.btnFs.classList.add('hidden'); });
+    } catch (err) { ui.btnFs.classList.add('hidden'); }
+    ui.btnFs.blur();
+  });
 
   /* test/screenshot hook: arrange a deterministic-looking order */
   function arrange(n) {

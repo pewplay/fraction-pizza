@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Fraction Pizza",
-  "description": "Learn fractions by serving pizza: pick the right slices, read how much is left and compare plates. Free educational maths game in your browser.",
-  "about": "Fraction Pizza turns fractions into something you can almost taste. Every question is served on a wooden board on a checked tablecloth, with a hot pizza covered in mozzarella, pepperoni, mushrooms, olives and basil, cut into equal slices.\n\nThere are three kinds of order. Serve asks you to put a fraction of the pizza on the plate, like three quarters, by tapping the slices to pick them up. Read shows a pizza with some slices already eaten and asks how much is left, with four fractions to choose from. Compare puts two pizzas side by side and asks which plate has more, or whether they hold the same amount.\n\nThe first level uses halves and quarters. The next adds thirds, sixths and eighths. In Equivalents the pizza may be cut into more slices than the fraction you need, so you discover that two quarters are the same as one half, and four sixths the same as two thirds. Each shift has ten orders and earns up to three stars. Every answer comes with a short explanation in slices, a Hint button nudges without giving the answer away, and the whole game works with keyboard as well as touch.",
-  "howToPlay": "Serve: tap slices to select the fraction asked for, then press Serve. Read: choose the fraction of pizza that is left. Compare: tap the plate with more pizza, or Same amount. Every answer is explained, and a Hint button helps without giving it away. Ten questions per round.",
+  "description": "Learn fractions in a pizzeria: tap slices to serve the order on the ticket, read how much pizza is left and compare two plates. Free educational maths game in your browser.",
+  "about": "Fraction Pizza turns fractions into something you can almost taste. Every question is served on a wooden board on a checked tablecloth under the pizzeria lamp, with a hot pizza covered in mozzarella, pepperoni, mushrooms, olives and basil, cut into equal slices. The order arrives on a paper ticket beside the pizza, and the scoreboard at the top tracks the order number, your progress dots and how many you have right.\n\nThere are three kinds of order. Serve asks you to put a fraction of the pizza on the plate, like three quarters, by tapping the slices to pick them up. Read shows a pizza with some slices already eaten and asks how much is left, with four fractions to choose from. Compare puts two pizzas side by side and asks which plate has more, or whether they hold the same amount.\n\nThe first level uses halves and quarters. The next adds thirds, sixths and eighths. In Equivalents the pizza may be cut into more slices than the fraction you need, so you discover that two quarters are the same as one half, and four sixths the same as two thirds. Each shift has ten orders and earns up to three stars. Every answer comes with a short explanation in slices, a Hint button nudges without giving the answer away, and the whole game works with keyboard as well as touch. The red button at the top-right opens fullscreen.",
+  "howToPlay": "Serve: tap slices to select the fraction on the order ticket, then press Serve. Read: choose the fraction of pizza that is left. Compare: tap the plate with more pizza, or Same amount. Every answer is explained, and a Hint button helps without giving it away. Ten orders per shift, up to three stars.",
   "controls": [
     {
       "input": "Tap a slice",
@@ -22,8 +22,12 @@
       "action": "Choose a fraction or plate"
     },
     {
+      "input": "Red button (top-right)",
+      "action": "Enter or leave fullscreen"
+    },
+    {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause (Esc leaves fullscreen first)"
     }
   ],
   "tips": [
@@ -44,6 +48,10 @@
     {
       "question": "Which fractions are included?",
       "answer": "Halves and quarters first, then thirds, sixths and eighths, and finally equivalent fractions with up to twelve slices."
+    },
+    {
+      "question": "Can I play in fullscreen?",
+      "answer": "Yes. Press the red button at the top-right, in the menu or during a shift. Press it again, or Esc, to leave fullscreen."
     }
   ],
   "category": "Educational",
